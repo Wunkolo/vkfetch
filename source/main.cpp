@@ -134,6 +134,18 @@ bool VendorDetails<Vulkan::Util::VendorID::Intel>(
 {
 	Art = VendorArt::Intel;
 
+	const auto DevicePropertyChain = PhysicalDevice.getProperties2<
+		vk::PhysicalDeviceProperties2, vk::PhysicalDeviceInfoPropertiesINTEL>();
+
+	const auto IntelDeviceProperties
+		= DevicePropertyChain.get<vk::PhysicalDeviceInfoPropertiesINTEL>();
+
+	// clang-format off
+	Fetch.push_back(fmt::format("    Version Arch:\033[37m {}"sv, IntelDeviceProperties.deviceIpVersionArch));
+	Fetch.push_back(fmt::format("    Version Release:\033[37m {}"sv, IntelDeviceProperties.deviceIpVersionRelease));
+	Fetch.push_back(fmt::format("    Version Revision:\033[37m {}"sv, IntelDeviceProperties.deviceIpVersionRevision));
+	// clang-format on
+
 	Style[0] = "\033[37m"sv;
 	Style[1] = "\033[36m"sv;
 	return true;
