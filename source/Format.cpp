@@ -15,7 +15,7 @@ using namespace std::string_view_literals;
 std::optional<std::string>
 	FormatMeter(const std::size_t Width, const double Completion)
 {
-	if( (Width == 0u) || Width < 3u || Completion < 0.0 )
+	if( Width < 3u || Completion < 0.0 )
 	{
 		return std::nullopt;
 	}
