@@ -41,7 +41,7 @@ constexpr std::size_t operator""_PiB(unsigned long long int Size)
 } // namespace Literals
 
 std::optional<std::string>
-	FormatMeter(const std::size_t Width, const std::float64_t Completion);
+	FormatMeter(const std::size_t Width, const double Completion);
 
 std::string FormatByteCount(std::size_t ByteCount);
 

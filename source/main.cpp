@@ -418,8 +418,7 @@ bool FetchDevice(const vk::PhysicalDevice& PhysicalDevice)
 	const vk::DeviceSize HeapSize
 		= PhysicalDevice.getMemoryProperties().memoryHeaps[VRAMHeapIndex].size;
 
-	std::float64_t MemoryPressure
-		= std::numeric_limits<std::float64_t>::quiet_NaN();
+	double MemoryPressure = std::numeric_limits<double>::quiet_NaN();
 
 	const auto HeapBudget = GetHeapBudget(PhysicalDevice, VRAMHeapIndex);
 	if( HeapBudget.has_value() )
@@ -428,8 +427,8 @@ bool FetchDevice(const vk::PhysicalDevice& PhysicalDevice)
 		// The budget is the amount of memory that the current process is
 		// allowed to allocate. We compare this to the size of the entire heap
 		// to approximate the amount of globally used memory
-		MemoryPressure = (HeapSize - HeapBudget.value())
-					   / static_cast<std::float64_t>(HeapSize);
+		MemoryPressure
+			= (HeapSize - HeapBudget.value()) / static_cast<double>(HeapSize);
 	}
 
 	static std::array<std::string_view, 3> PressureColors{{
@@ -441,11 +440,11 @@ bool FetchDevice(const vk::PhysicalDevice& PhysicalDevice)
 	std::string_view PressureColor;
 	if( std::isfinite(MemoryPressure) )
 	{
-		if( MemoryPressure < 0.5f64 )
+		if( MemoryPressure < 0.5 )
 		{
 			PressureColor = PressureColors[0];
 		}
-		else if( MemoryPressure < 0.75f64 )
+		else if( MemoryPressure < 0.75 )
 		{
 			PressureColor = PressureColors[1];
 		}
@@ -473,7 +472,7 @@ bool FetchDevice(const vk::PhysicalDevice& PhysicalDevice)
 			"    {} % {}{:3.2f}\033[0m"sv,
 			Format::FormatMeter(30, MemoryPressure)
 				.value_or(std::string("[]"sv)),
-			PressureColor, MemoryPressure * 100.0f64
+			PressureColor, MemoryPressure * 100.0
 		)
 	);
 

@@ -13,9 +13,9 @@ using namespace Literals;
 using namespace std::string_view_literals;
 
 std::optional<std::string>
-	FormatMeter(const std::size_t Width, const std::float64_t Completion)
+	FormatMeter(const std::size_t Width, const double Completion)
 {
-	if( (Width == 0u) || Width < 3u || Completion < 0.0f64 )
+	if( (Width == 0u) || Width < 3u || Completion < 0.0 )
 	{
 		return std::nullopt;
 	}
@@ -25,19 +25,19 @@ std::optional<std::string>
 
 	for( std::size_t Index = 0; Index < Width - 2; ++Index )
 	{
-		const std::float64_t BarPhase = static_cast<std::float64_t>(Index)
-									  / static_cast<std::float64_t>(Width - 3);
+		const double BarPhase
+			= static_cast<double>(Index) / static_cast<double>(Width - 3);
 		if( !std::isfinite(Completion) )
 		{
 			Result += "\033[90m-"sv;
 		}
 		else if( BarPhase <= Completion )
 		{
-			if( BarPhase < 0.5f64 )
+			if( BarPhase < 0.5 )
 			{
 				Result += "\033[92m"sv;
 			}
-			else if( BarPhase < 0.75f64 )
+			else if( BarPhase < 0.75 )
 			{
 				Result += "\033[93m"sv;
 			}
@@ -71,8 +71,8 @@ std::string FormatByteCount(std::size_t ByteCount)
 		"YiB"sv,
 	}};
 
-	std::size_t    Index;
-	std::float64_t ByteSize = static_cast<std::float64_t>(ByteCount);
+	std::size_t Index;
+	double      ByteSize = static_cast<double>(ByteCount);
 	for( Index = 0; Index < SizeUnits.size(); Index++ )
 	{
 		if( ByteSize < 1_KiB )
