@@ -1,6 +1,5 @@
 #pragma once
 
-#include <cmath>
 #include <cstdint>
 #include <cstdio>
 #include <optional>
@@ -40,8 +39,7 @@ constexpr std::size_t operator""_PiB(unsigned long long int Size)
 
 } // namespace Literals
 
-std::optional<std::string>
-	FormatMeter(const std::size_t Width, const double Completion);
+std::optional<std::string> FormatMeter(std::size_t Width, double Completion);
 
 std::string FormatByteCount(std::size_t ByteCount);
 
