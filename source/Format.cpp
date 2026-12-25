@@ -88,8 +88,8 @@ std::string FormatByteCount(std::size_t ByteCount)
 std::string FormatVersion(std::uint32_t Version)
 {
 	return fmt::format(
-		"{}.{}.{}"sv, VK_VERSION_MAJOR(Version), VK_VERSION_MINOR(Version),
-		VK_VERSION_PATCH(Version)
+		"{}.{}.{}"sv, vk::versionMajor(Version), vk::versionMinor(Version),
+		vk::versionPatch(Version)
 	);
 }
 
